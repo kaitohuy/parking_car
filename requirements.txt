@@ -1,0 +1,7 @@
+flask>=3.0.0
+opencv-python>=4.9.0
+ultralytics>=8.2.0
+onnxruntime>=1.18.0
+paho-mqtt>=2.1.0
+easyocr>=1.7.1
+numpy>=1.26.0

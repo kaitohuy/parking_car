@@ -1,0 +1,534 @@
+:root {
+    --bg: #e9f2fb;
+    --panel: #ffffff;
+    --accent: #3b82f6;
+    --text: #1e293b;
+
+    --free-color: #10b981;
+    --busy-color: #ef4444;
+
+    --border-light: #c6d4e3;
+    --shadow: rgba(0, 0, 0, 0.15);
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--accent);
+    text-shadow: 0 0 10px rgba(59,130,246,0.3);
+}
+#connection-status {
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+/* LAYOUT */
+.main-dashboard {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+/* CAMERA PANEL */
+.camera-zone {
+    background: var(--panel);
+    padding: 15px;
+    border-radius: 16px;
+    width: 550px;
+    box-shadow: 0 8px 25px var(--shadow);
+}
+.camera-feed {
+    width: 100%;
+    border-radius: 12px;
+}
+.live-badge {
+    color: white;
+    background: red;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+/* GARAGE */
+.garage-zone {
+    width: 450px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+.garage-building {
+    background: var(--panel);
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px var(--shadow);
+}
+.garage-roof {
+    text-align: center;
+    font-family: 'Orbitron';
+    color: var(--accent);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+/* FLOOR */
+.floor {
+    margin-bottom: 25px;
+    position: relative;
+}
+.floor-label {
+    position: absolute;
+    left: 10px;
+    top: -14px;
+    padding: 4px 10px;
+    background: rgba(59,130,246,0.10);
+    color: #2563eb;
+    border: 1px solid rgba(37,99,235,0.2);
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* SLOT */
+.slot {
+    width: 45%;
+    height: 100px;
+    border-radius: 12px;
+    border: 2px dashed var(--border-light);
+    display: inline-flex;
+    margin: 10px;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.slot-number {
+    position: absolute;
+    bottom: 4px;
+    right: 6px;
+    opacity: 0.25;
+    font-weight: bold;
+}
+
+/* FREE (mặc định) */
+.slot.free {
+    border-color: var(--free-color);
+    background-color: rgba(16,185,129,0.12);
+    box-shadow: inset 0 0 15px rgba(16,185,129,0.15);
+}
+
+/* BUSY */
+.slot.busy {
+    border-color: var(--busy-color);
+    background-color: rgba(239,68,68,0.15);
+    box-shadow: inset 0 0 20px rgba(239,68,68,0.25);
+}
+
+.car-model {
+    width: 70px;
+    position: absolute;
+    transform: translateY(150%);
+    transition: 0.4s ease;
+}
+.slot.busy .car-model {
+    transform: translateY(0);
+}
+
+/* BARRIER BOX */
+.barrier-control {
+    background: var(--panel);
+    padding: 20px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    box-shadow: 0 8px 25px var(--shadow);
+}
+
+/* BARRIER VISUAL */
+.barrier-viz {
+    width: 90px;
+    height: 70px;
+    position: relative;
+}
+.barrier-pole {
+    width: 10px;
+    height: 50px;
+    background: #cbd5e1;
+    position: absolute;
+    bottom: 5px;
+}
+.barrier-bar {
+    width: 85px;
+    height: 10px;
+    background: repeating-linear-gradient(45deg, #ff7f2a 0 12px, white 12px 24px);
+    position: absolute;
+    bottom: 35px;
+    left: 8px;
+    border-radius: 5px;
+    transform-origin: left center;
+    transform: rotate(0deg);
+    transition: transform 0.5s ease;
+}
+.barrier-viz.open .barrier-bar {
+    transform: rotate(-75deg);
+}
+
+/* BUTTON */
+.btn-open {
+    background: linear-gradient(45deg, #3b82f6, #0ea5e9);
+    padding: 15px 25px;
+    border: none;
+    color: white;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-open:hover { transform: translateY(-2px); }
+:root {
+    --bg-color: #e0f2fe;
+    --bg-gradient: linear-gradient(135deg, #e0f2fe, #f9fafb);
+    --panel-color: #ffffff;
+    --accent-color: #2563eb;
+    --text-color: #0f172a;
+
+    --free-color: #10b981;
+    --busy-color: #ef4444;
+
+    --border-light: #cbd5e1;
+    --shadow-soft: 0 14px 40px rgba(15, 23, 42, 0.12);
+}
+
+/* BASIC */
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 26px;
+    position: relative;
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 18px rgba(37, 99, 235, 0.45);
+    margin: 0;
+}
+
+#connection-status {
+    font-size: 14px;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+/* MAIN LAYOUT */
+.main-dashboard {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+/* CARD */
+.card {
+    background: var(--panel-color);
+    border-radius: 18px;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 55px rgba(15, 23, 42, 0.2);
+}
+
+/* CAMERA */
+.camera-zone {
+    flex: 1;
+    min-width: 350px;
+    max-width: 620px;
+    padding: 15px;
+}
+
+.camera-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.live-badge {
+    background: #ef4444;
+    color: #fee2e2;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.7);
+    animation: pulse 1.6s infinite;
+}
+.live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #fee2e2;
+}
+
+/* Camera frame neon breathing */
+.camera-frame {
+    border-radius: 16px;
+    padding: 6px;
+    background: radial-gradient(circle at top left, rgba(59,130,246,0.25), transparent 60%);
+    animation: neonGlow 2.4s ease-in-out infinite;
+}
+.camera-feed {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+}
+
+/* GARAGE */
+.garage-zone {
+    flex: 1;
+    min-width: 350px;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.garage-building {
+    padding: 20px;
+}
+.garage-roof {
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    color: #1d4ed8;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+/* Stats pill */
+.garage-stats {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(34,197,94,0.08);
+    border-radius: 999px;
+    padding: 6px 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: #15803d;
+    border: 1px solid rgba(22,163,74,0.3);
+}
+.stats-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #22c55e;
+    box-shadow: 0 0 10px rgba(34,197,94,0.8);
+}
+.stats-text {
+    font-weight: 600;
+}
+
+/* FLOORS */
+.floor {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 22px;
+    position: relative;
+}
+.floor-label {
+    position: absolute;
+    left: 8px;
+    top: -14px;
+    padding: 4px 10px;
+    background: rgba(59,130,246,0.08);
+    color: #2563eb;
+    border-radius: 6px;
+    border: 1px solid rgba(37,99,235,0.25);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* SLOTS */
+.slot {
+    width: 45%;
+    height: 110px;
+    border-radius: 12px;
+    border: 2px dashed var(--border-light);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: rgba(255,255,255,0.7);
+    transition: all 0.3s ease;
+}
+
+.slot-number {
+    position: absolute;
+    bottom: 4px;
+    right: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    color: rgba(15,23,42,0.15);
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Car icon + animation */
+.car-model {
+    width: 70px;
+    height: auto;
+    position: absolute;
+    transform: translateY(150%) scale(0.9);
+    opacity: 0;
+}
+
+/* Car enter/exit animations */
+@keyframes car-enter {
+    0%   { transform: translateY(150%) scale(0.9); opacity: 0; }
+    60%  { transform: translateY(-8%)  scale(1.03); opacity: 1; }
+    100% { transform: translateY(0)    scale(1.0);  opacity: 1; }
+}
+@keyframes car-exit {
+    0%   { transform: translateY(0)    scale(1.0);  opacity: 1; }
+    100% { transform: translateY(150%) scale(0.9); opacity: 0; }
+}
+
+/* FREE (default) */
+.slot.free {
+    border-color: var(--free-color);
+    background-color: rgba(16,185,129,0.10);
+    box-shadow: inset 0 0 15px rgba(16,185,129,0.15);
+}
+.slot.free .car-model {
+    animation: car-exit 0.4s ease-out forwards;
+}
+
+/* BUSY */
+.slot.busy {
+    border-color: var(--busy-color);
+    background-color: rgba(239,68,68,0.15);
+    box-shadow: inset 0 0 18px rgba(239,68,68,0.3);
+}
+.slot.busy .car-model {
+    animation: car-enter 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.25) forwards;
+}
+
+/* BARRIER */
+.barrier-control {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.barrier-viz {
+    width: 150px;
+    height: 80px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding-left: 16px;
+}
+.barrier-base {
+    width: 26px;
+    height: 46px;
+    background: #e5e7eb;
+    border-radius: 8px 8px 6px 6px;
+    position: relative;
+    box-shadow: 0 6px 16px rgba(148,163,184,0.85);
+}
+.barrier-hinge {
+    width: 8px;
+    height: 18px;
+    border-radius: 999px;
+    background: #9ca3af;
+    position: absolute;
+    right: -4px;
+    top: 13px;
+}
+.barrier-arm {
+    width: 115px;
+    height: 10px;
+    background: repeating-linear-gradient(
+        90deg,
+        #f97316 0 16px,
+        #ffffff 16px 32px
+    );
+    border-radius: 999px;
+    position: absolute;
+    left: 22px;
+    top: 22px;
+    transform-origin: left center;
+    transform: rotate(0deg);
+    box-shadow: 0 5px 14px rgba(148,163,184,0.9);
+    transition: transform 0.55s cubic-bezier(0.22, 0.8, 0.32, 1.05); /* ease-out kiểu vật lý */
+}
+.barrier-viz.open .barrier-arm {
+    transform: rotate(-75deg);
+}
+
+/* BUTTON */
+.btn-open {
+    background: linear-gradient(135deg, #2563eb, #22c55e);
+    border: none;
+    padding: 14px 26px;
+    color: white;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(37,99,235,0.45);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.btn-open:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    box-shadow: 0 14px 36px rgba(37,99,235,0.6);
+}
+.btn-open:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 18px rgba(37,99,235,0.45);
+}
+
+/* ANIMATIONS */
+@keyframes pulse {
+    0%   { transform: scale(1);   opacity: 1; }
+    50%  { transform: scale(1.06); opacity: 0.7; }
+    100% { transform: scale(1);   opacity: 1; }
+}
+@keyframes neonGlow {
+    0%   { box-shadow: 0 0 0 rgba(59,130,246,0.0); }
+    50%  { box-shadow: 0 0 35px rgba(59,130,246,0.55); }
+    100% { box-shadow: 0 0 0 rgba(59,130,246,0.0); }
+}

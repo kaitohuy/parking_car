@@ -1,0 +1,21 @@
+# Python Environments & Cache
+env/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Secrets & Firmware Local Config
+.env
+firmware/config.h
+
+# Runtime Data & Logs
+*.db
+*.sqlite
+*.log
+vision_server/captured_plates/
+
+# OS & IDE & Backups
+.DS_Store
+Thumbs.db
+*.zip

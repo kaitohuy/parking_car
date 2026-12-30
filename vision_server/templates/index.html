@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Garage</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- MQTT -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script>
+</head>
+
+<body>
+
+<header>
+    <h1>AI SMART GARAGE</h1>
+    <div id="connection-status">🟡 Đang kết nối hệ thống...</div>
+</header>
+
+<div class="main-dashboard">
+
+    <!-- CAMERA PANEL -->
+    <div class="camera-zone card">
+        <div class="camera-header">
+            <span>CAM-01 (Cổng Chính)</span>
+            <span class="live-badge">
+                <span class="live-dot"></span> LIVE
+            </span>
+        </div>
+        <div class="camera-frame">
+            <img src="{{ url_for('video_feed') }}" class="camera-feed" alt="Loading...">
+        </div>
+        <div class="alpr-log-panel" style="margin-top: 12px; font-size: 0.9rem;">
+            <div style="font-weight: 700; margin-bottom: 6px;">📋 Lịch sử ALPR gần nhất</div>
+            <div id="alpr-logs" style="max-height: 150px; overflow-y: auto; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 6px;">
+                Chưa có dữ liệu...
+            </div>
+        </div>
+    </div>
+
+    <!-- GARAGE PANEL -->
+    <div class="garage-zone">
+
+        <div class="garage-building card">
+            <div class="garage-roof">PARKING ZONE A</div>
+
+            <!-- Dashboard nhỏ: số chỗ trống -->
+            <div class="garage-stats">
+                <span class="stats-dot"></span>
+                <span class="stats-text">
+                    <span id="free-count">4</span> / <span id="total-count">4</span> chỗ trống
+                </span>
+            </div>
+
+            <!-- Tầng 2 -->
+            <div class="floor">
+                <span class="floor-label">TẦNG 2</span>
+
+                <div id="s4" class="slot free">
+                    <div class="slot-number">04</div>
+                    <img src="https://cdn-icons-png.flaticon.com/512/3202/3202926.png" class="car-model" alt="Car">
+                </div>
+
+                 <div id="s1" class="slot free">
+                    <div class="slot-number">01</div>
+                    <img src="https://cdn-icons-png.flaticon.com/512/3202/3202926.png" class="car-model" alt="Car">
+                </div>
+                
+            </div>
+
+            <!-- Tầng 1 -->
+            <div class="floor">
+                <span class="floor-label">TẦNG 1</span>
+
+               
+
+                <div id="s3" class="slot free">
+                    <div class="slot-number">03</div>
+                    <img src="https://cdn-icons-png.flaticon.com/512/3202/3202926.png" class="car-model" alt="Car">
+                </div>
+
+                <div id="s2" class="slot free">
+                    <div class="slot-number">02</div>
+                    <img src="https://cdn-icons-png.flaticon.com/512/3202/3202926.png" class="car-model" alt="Car">
+                </div>
+            </div>
+        </div>
+
+        <!-- BARRIER -->
+        <div class="barrier-control card">
+            <div id="barrier-viz" class="barrier-viz">
+                <div class="barrier-base">
+                    <div class="barrier-hinge"></div>
+                    <div class="barrier-arm"></div>
+                </div>
+            </div>
+
+            <button class="btn-open" onclick="openBarrier()">
+                <span id="btn-text">🚧 MỞ CỔNG KHẨN CẤP</span>
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- JS -->
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
