@@ -2,9 +2,9 @@
 
 Hệ thống bãi đỗ xe thông minh kết hợp **Thị giác máy (YOLOv8 + Rule-Based Plate Preprocessing + OCR)**, **SQLite Logging**, và **Node IoT ESP32** (4× cảm biến siêu âm HC-SR04 có Hysteresis/Debounce, Servo Barrier, Buzzer) giao tiếp qua **MQTT**.
 
-## Minh họa Pipeline ALPR
+## Minh họa Giao diện AI Smart Garage & ALPR Log
 
-![ALPR Pipeline Demo](docs/images/alpr_pipeline_demo.jpg)
+![AI Smart Garage Web UI](docs/images/parking_ui_live.png)
 
 ## Pipeline xử lý ALPR
 
