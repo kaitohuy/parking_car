@@ -2,14 +2,19 @@
 
 Hệ thống bãi đỗ xe thông minh kết hợp **Thị giác máy (YOLOv8 + Rule-Based Plate Preprocessing + OCR)**, **SQLite Logging**, và **Node IoT ESP32** (4× cảm biến siêu âm HC-SR04 có Hysteresis/Debounce, Servo Barrier, Buzzer) giao tiếp qua **MQTT**.
 
+## Minh họa Pipeline ALPR
+
+![ALPR Pipeline Demo](docs/images/alpr_pipeline_demo.jpg)
+
 ## Pipeline xử lý ALPR
 
-```text
-Camera / Simulation Folder
-  --> Stage 1: YOLOv8n / ONNX Vehicle Detection (Car, Bus, Truck)
-  --> Stage 2: Rule-Based Plate ROI (Bilateral Filter -> CLAHE -> Canny/Contour -> Adaptive Threshold)
-  --> Stage 3: EasyOCR + Regex chuẩn hóa biển số VN
-  --> Publish MQTT "OPEN" tới ESP32 Barrier + Ghi log vào SQLite (parking_alpr.db)
+```mermaid
+flowchart LR
+    SRC["Camera / Simulation Folder"] --> S1["Stage 1: YOLOv8n / ONNX Vehicle Detection"]
+    S1 --> S2["Stage 2: Rule-Based Plate ROI (Bilateral + CLAHE + Contour + Threshold)"]
+    S2 --> S3["Stage 3: EasyOCR + Regex Biển số VN"]
+    S3 --> DB["SQLite Vehicle Logs"]
+    S3 -- "MQTT 'OPEN'" --> ESP["ESP32 Barrier (Servo + 4x HC-SR04 + Buzzer)"]
 ```
 
 ## Cấu trúc thư mục
